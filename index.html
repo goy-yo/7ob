@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title> عيد الحب </title>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:#0f0f14;
+  color:#fff;
+  font-family:'El Messiri', sans-serif;
+  text-align:center;
+  overflow-x:hidden;
+}
+.final-message{
+  max-width:650px;
+  margin:60px auto 20px;
+  font-size:19px;
+  line-height:2.2;
+  color:#ffe8b5;
+  opacity:0.95;
+  animation:fadeInUp 2.5s ease;
+}
+
+body::before{
+  content:"❤";
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:420px;
+  color:rgba(255,0,0,0.08);
+  z-index:-2;
+}
+
+/* قلوب متحركة */
+.hearts{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  z-index:-1;
+}
+
+.heart{
+  position:absolute;
+  bottom:-50px;
+  color:rgba(255,80,80,0.6);
+  animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+  from{
+    transform:translateY(0) scale(1);
+    opacity:1;
+  }
+  to{
+    transform:translateY(-110vh) scale(1.5);
+    opacity:0;
+  }
+}
+
+#lock{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.box{
+  background:rgba(255,255,255,0.05);
+  padding:40px;
+  border-radius:18px;
+  box-shadow:0 0 25px rgba(255,192,203,0.25);
+  animation:fadeIn 1.5s ease;
+}
+
+input{
+  padding:12px;
+  width:220px;
+  border:none;
+  border-radius:10px;
+  text-align:center;
+  margin-top:15px;
+  font-family:'Cairo', sans-serif;
+}
+
+button{
+  margin-top:15px;
+  padding:10px 35px;
+  border:none;
+  border-radius:25px;
+  background:#e5a3b3;
+  font-family:'Cairo', sans-serif;
+  cursor:pointer;
+}
+
+#error{
+  margin-top:10px;
+  color:#ff8a8a;
+}
+
+#content{
+  display:none;
+  padding:50px 20px;
+  animation:fadeInUp 2s ease;
+}
+
+h1{
+  color:#e5a3b3;
+  margin-bottom:20px;
+}
+
+.message{
+  max-width:600px;
+  margin:0 auto 30px;
+  font-size:18px;
+  line-height:1.9;
+  opacity:0.9;
+}
+
+.frame{
+  width:240px;
+  background:rgba(255,255,255,0.05);
+  padding:12px;
+  border-radius:20px;
+  margin:25px auto;
+  box-shadow:0 0 20px rgba(255,192,203,0.25);
+  animation:fadeInUp 2s ease;
+}
+
+.frame img{
+  width:100%;
+  border-radius:15px;
+}
+
+.frame p{
+  margin-top:10px;
+  font-size:14px;
+  color:#e5a3b3;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+@keyframes fadeInUp{
+  from{
+    opacity:0;
+    transform:translateY(30px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+
+<div id="lock">
+  <div class="box">
+    <h2> اسم الشخص او اي حاجه تحبها😉 </h2>
+    <p>الرمز هنا بسرعه منغير تفكيررر </p>
+    <input type="password" id="code" dir="ltr" inputmode="numeric">
+    <br>
+    <button onclick="check()">دخول</button>
+    <div id="error"></div>
+  </div>
+</div>
+
+<div id="content">
+  <h1>العنوان الي تحبه </h1>
+
+  <div class="message">
+    رسالتك يا صديقي /تي
+  </div>
+
+  <audio id="song" autoplay loop>
+    <source src="اغنيه.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="frame">
+    <img src="img1.jpg">
+    <p> الكلام الي تحبه </p>
+  </div>
+
+  <div class="frame">
+    <img src="img2.jpg">
+    <p> الكلام الي تحبه</p>
+  </div>
+
+  <div class="frame">
+    <img src="img3.jpg">
+    <p>لو حابب تذود صور اوكي عايز تغير الاغنيه اوكي برضو </p>
+  </div>
+</div>
+<div class="final-message">
+  <p>
+   اختم بي رسالة
+  </p>
+</div>
+
+<script>
+function check(){
+  const correct = "14";
+  const entered = document.getElementById("code").value;
+
+  if(entered === correct){
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("content").style.display = "block";
+
+    const song = document.getElementById("song");
+    song.play();
+  } else {
+    document.getElementById("error").innerText = "الرمز غلط😥 💔";
+  }
+}
+const heartsContainer = document.getElementById("hearts");
+
+for(let i=0;i<25;i++){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (12 + Math.random()*24) + "px";
+  heart.style.animationDuration = (6 + Math.random()*6) + "s";
+  heartsContainer.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
